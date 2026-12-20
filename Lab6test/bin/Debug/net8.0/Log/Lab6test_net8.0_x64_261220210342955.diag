@@ -1,0 +1,17 @@
+2026-12-20T21:03:42.9676718+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 2.5.3+0b1d8b5f7b2186835e2cf26292f3478f7cca087e
+2026-12-20T21:03:42.9688061+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-12-20T21:03:42.9701090+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-12-20T21:03:42.9701134+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 21:03:42.898
+2026-12-20T21:03:42.9701501+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 15516
+2026-12-20T21:03:42.9702598+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 8.0.31
+2026-12-20T21:03:42.9702660+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.31\System.Private.CoreLib.dll
+2026-12-20T21:03:42.9720485+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-12-20T21:03:42.9721270+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\shmax\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Lab6test.dll
+2026-12-20T21:03:42.9721340+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\shmax\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Log --results-directory C:\Users\shmax\source\repos\BIVT-26-Lab-6\Lab6\TestResults --client-port 52837'
+2026-12-20T21:03:42.9740454+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-12-20T21:03:43.1153637+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-12-20T21:03:43.1569287+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-12-20T21:03:44.4744162+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: 'MSTestExtension' Version: '4.5.3' DisplayName: 'MSTest' Description: 'Платформа MSTest для Microsoft Testing Platform.'
+2026-12-20T21:03:44.5598623+00:00 mstest-trace INFORMATION DesktopTestSourceHost.GetResolutionPaths(): Not running in portable mode
+2026-12-20T21:03:44.5612065+00:00 mstest-trace INFORMATION DesktopTestSourceHost.SetupHost(): Creating assembly resolver with resolution paths C:\Users\shmax\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0.
+2026-12-20T21:03:44.7088399+00:00 mstest-trace INFORMATION MSTestDiscoverer: Found 96 tests from source C:\Users\shmax\source\repos\BIVT-26-Lab-6\Lab6test\bin\Debug\net8.0\Lab6test.dll
