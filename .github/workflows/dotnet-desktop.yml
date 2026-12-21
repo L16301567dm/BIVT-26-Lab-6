@@ -1,7 +1,7 @@
-name: .NET Tests & Auto-commit
+name: .NET Tests
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
   push:
     branches-ignore: [main]
@@ -9,39 +9,38 @@ on:
   issue_comment:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
   issues: read
 
 jobs:
   check-target:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     outputs:
       pr_valid: ${{ steps.check.outputs.pr_valid }}
     steps:
       - name: 🚫 Проверка PR в main
         id: check
         shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
         run: |
-          PR_BASE="${{ github.event.pull_request.base.ref || '' }}"
           echo "Base branch: $PR_BASE"
           if [ "$PR_BASE" = "main" ]; then
-            echo "❌ Нельзя отправлять работу в main ветку."
-            echo "pr_valid=false" >> $GITHUB_OUTPUT
+            echo "::error::Нельзя отправлять работу в main ветку."
+            echo "pr_valid=false" >> "$GITHUB_OUTPUT"
             exit 1
-          else
-            echo "✅ PR направлен в '$PR_BASE', можно запускать тесты."
-            echo "pr_valid=true" >> $GITHUB_OUTPUT
           fi
+          echo "✅ PR направлен в '$PR_BASE', можно запускать тесты."
+          echo "pr_valid=true" >> "$GITHUB_OUTPUT"
 
   tests:
     name: Run test
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     needs: check-target
     if: |
-      (github.event_name == 'pull_request_target' && needs.check-target.outputs.pr_valid == 'true') ||
+      (github.event_name == 'pull_request' && needs.check-target.outputs.pr_valid == 'true') ||
       github.event_name == 'push' ||
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'issue_comment'
@@ -50,16 +49,14 @@ jobs:
         configuration: [Debug]
 
     steps:
-      - name: Checkout code safely
-        uses: actions/checkout@v7 # ← обновлено до v7 (Node 24)
+      - name: Checkout code
+        uses: actions/checkout@v7
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.sha || github.ref }}
           fetch-depth: 0
-          allow-unsafe-pr-checkout: true
+          persist-credentials: false
 
       - name: Install .NET Core
-        uses: actions/setup-dotnet@v5 # ← обновлено до v5 (Node 24)
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
 
@@ -98,7 +95,6 @@ jobs:
             $filter = "FullyQualifiedName~${c}Test"
             Write-Host "Используем фильтр: $filter"
 
-            # Опция --TestCaseFilter применяется к vstest. Лог TRX сохраняется.
             dotnet vstest $dll --TestCaseFilter:"$filter" --Logger:"trx;LogFileName=test-$c.trx"
 
             $rc = $LASTEXITCODE
@@ -118,4 +114,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: trx-${{ matrix.configuration }}
-          path: "**/test-results.trx"
+          path: "**/test-*.trx"
