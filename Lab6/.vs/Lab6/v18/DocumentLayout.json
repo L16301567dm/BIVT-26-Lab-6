@@ -14,21 +14,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Blue.cs",
-              "DocumentMoniker": "C:\\Users\\shmax\\source\\repos\\BIVT-26-Lab-6\\Lab6\\Blue.cs",
-              "RelativeDocumentMoniker": "Blue.cs",
-              "ToolTip": "C:\\Users\\shmax\\source\\repos\\BIVT-26-Lab-6\\Lab6\\Blue.cs*",
-              "RelativeToolTip": "Blue.cs*",
-              "ViewState": "AgIAAMIAAAAAAAAAAADwv9YAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-20T21:01:48.383Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
@@ -40,6 +27,19 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Blue.cs",
+              "DocumentMoniker": "C:\\Users\\shmax\\source\\repos\\BIVT-26-Lab-6\\Lab6\\Blue.cs",
+              "RelativeDocumentMoniker": "Blue.cs",
+              "ToolTip": "C:\\Users\\shmax\\source\\repos\\BIVT-26-Lab-6\\Lab6\\Blue.cs*",
+              "RelativeToolTip": "Blue.cs*",
+              "ViewState": "AgIAACABAAAAAAAAAAAYwH8BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T21:01:48.383Z",
+              "EditorCaption": ""
             }
           ]
         }
